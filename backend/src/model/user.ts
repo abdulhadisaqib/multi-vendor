@@ -17,7 +17,7 @@ interface IUser {
     addressType?: string;
   }[];
   role: string;
-  avatar: { public_id: string; url: string };
+  avatar: string;
   createdAt: Date;
   resetPasswordToken?: string;
   resetPasswordTime?: Date;
@@ -78,14 +78,8 @@ const userSchema = new mongoose.Schema<
     default: "user",
   },
   avatar: {
-    public_id: {
-      type: String,
-      required: true,
-    },
-    url: {
-      type: String,
-      required: true,
-    },
+    type: String,
+    required: true,
   },
   createdAt: {
     type: Date,
