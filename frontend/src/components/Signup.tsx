@@ -2,8 +2,10 @@ import { useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import { RxAvatar } from "react-icons/rx";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import styles from "../styles/styles";
+import axios from "axios";
+import { server } from "../server";
 
 const SignUp = () => {
   const [email, setEmail] = useState("");
@@ -12,7 +14,7 @@ const SignUp = () => {
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
-  //   const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -22,21 +24,36 @@ const SignUp = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // const config = {
-    //   headers: { "Content-Type": "multipart/form-data" },
-    // };
-    // if (avatar == null) {
-    //   toast("Please select profile the image");
-    //   return;
-    // }
-
-    // const newForm = new FormData();
-    // newForm.append("name", name);
-    // newForm.append("file", avatar);
-    // newForm.append("email", email);
-    // newForm.append("password", password);
-
     setLoading(true);
+    const config = {
+      headers: { "Content-Type": "multipart/form-data" },
+    };
+    if (avatar === null) {
+      console.error("Please select profile the image");
+      setLoading(false);
+      return;
+    }
+
+    const newForm = new FormData();
+
+    newForm.append("file", avatar);
+    newForm.append("name", name);
+    newForm.append("email", email);
+    newForm.append("password", password);
+
+    axios
+      .post(`${server}/user/create-user`, newForm, config)
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.success) {
+          navigate("/");
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+
+    setLoading(false);
   };
 
   return (
