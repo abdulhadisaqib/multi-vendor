@@ -7,15 +7,17 @@ import cors from "cors";
 
 const app = express();
 
+// middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL,
-    credentials: true,
-  }),
-);
+app.use("/", express.static("backend/uploads"));
+app.use(cors());
+
+// routes
+import user from "./controller/user.js";
+
+app.use("/api/v2/user", user);
 
 if (process.env.NODE_ENV !== "PRODUCTION") {
   dotenv.config({
@@ -23,6 +25,7 @@ if (process.env.NODE_ENV !== "PRODUCTION") {
   });
 }
 
+// error handling
 app.use(ErrorHandler);
 
 export default app;
