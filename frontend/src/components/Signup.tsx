@@ -1,7 +1,7 @@
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-// import { toast } from "react-toastify";
+import { toast } from "react-toastify";
 import axios from "axios";
 // import { RxAvatar } from "react-icons/rx";
 // import { useNavigate } from "react-router-dom";
@@ -46,7 +46,7 @@ const SignUp = () => {
     axios
       .post(`${server}/user/create-user`, newForm, config)
       .then((res) => {
-        // toast.success(res.data.message);
+        toast.success(res.data.message);
         setEmail("");
         setName("");
         setPassword("");
@@ -56,8 +56,7 @@ const SignUp = () => {
         // }
       })
       .catch((error) => {
-        console.error(error);
-        // toast.error(error.response?.data?.message);
+        toast.error(error.response?.data?.message);
       })
       .finally(() => {
         setLoading(false);

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint .",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "react-icons": "^5.7.0",
     "react-router": "^8.5.2",
     "react-router-dom": "^7.18.6",
+    "react-toastify": "^11.2.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
