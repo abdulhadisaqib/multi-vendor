@@ -6,6 +6,7 @@ import { Router } from "express";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 
+// file imports
 import User from "../model/user.js";
 import upload from "../multer.js";
 import ErrorHandler from "../utils/errorHandler.js";
@@ -19,6 +20,11 @@ const userCredentialsSchema = z.object({
   password: z.string().min(4, "Password must be at least 4 characters"),
 });
 
+const loginSchema = userCredentialsSchema.pick({
+  email: true,
+  password: true,
+});
+
 const activationRequestSchema = z.object({
   activation_token: z.string().min(1, "Activation token is required"),
 });
@@ -28,6 +34,11 @@ const activationPayloadSchema = userCredentialsSchema.extend({
 });
 
 type UserPayload = z.infer<typeof activationPayloadSchema>;
+
+const forwardValidationError = (error: z.ZodError, next: NextFunction) => {
+  const message = error.issues.map((issue) => issue.message).join(", ");
+  return next(new ErrorHandler(message, 400));
+};
 
 //create activation token
 const createActivationToken = (user: UserPayload) => {
@@ -53,10 +64,7 @@ router.post(
     try {
       const parsedBody = userCredentialsSchema.safeParse(req.body);
       if (!parsedBody.success) {
-        const message = parsedBody.error.issues
-          .map((issue) => issue.message)
-          .join(", ");
-        return next(new ErrorHandler(message, 400));
+        return forwardValidationError(parsedBody.error, next);
       }
 
       const { name, email, password } = parsedBody.data;
@@ -102,7 +110,7 @@ router.post(
         return next(new ErrorHandler(message, 500));
       }
     } catch (e) {
-      // let error middleware handle the error without exposing details
+      // let error middleware handle the error
       return next(e);
     }
   },
@@ -115,10 +123,7 @@ router.post(
     try {
       const parsedRequest = activationRequestSchema.safeParse(req.body);
       if (!parsedRequest.success) {
-        const message = parsedRequest.error.issues
-          .map((issue) => issue.message)
-          .join(", ");
-        return next(new ErrorHandler(message, 400));
+        return forwardValidationError(parsedRequest.error, next);
       }
 
       const { activation_token } = parsedRequest.data;
@@ -164,12 +169,35 @@ router.post(
 
       sendToken(createdUser, 201, res);
     } catch (e) {
-      if (e instanceof jwt.JsonWebTokenError) {
-        return next(e);
-      }
-      return next(new ErrorHandler("Unable to activate account", 500));
+      return next(e);
     }
   },
 );
+
+//login
+router.post("/login-user", async (req, res, next) => {
+  try {
+    const parsedRequest = loginSchema.safeParse(req.body);
+    if (!parsedRequest.success) {
+      return forwardValidationError(parsedRequest.error, next);
+    }
+    const { email, password } = parsedRequest.data;
+
+    const user = await User.findOne({ email }).select("+password");
+    if (!user) {
+      return next(new ErrorHandler("User does not exists", 400));
+    }
+
+    const isPasswordValid = await user.comparePassword(password);
+    if (!isPasswordValid) {
+      return next(new ErrorHandler("Invalid Credentials!", 400));
+    }
+
+    // user.password = undefined;
+    sendToken(user, 200, res);
+  } catch (e) {
+    return next(e);
+  }
+});
 
 export default router;
