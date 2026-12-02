@@ -2,51 +2,172 @@ import type { Request, Response, NextFunction } from "express";
 import { Router } from "express";
 // import path from "path";
 // import jwt from "jsonwebtoken";
+// import { unlink } from "node:fs/promises";
+import jwt from "jsonwebtoken";
+import { z } from "zod";
+
 import User from "../model/user.js";
 import upload from "../multer.js";
 import ErrorHandler from "../utils/errorHandler.js";
-import { unlink } from "node:fs/promises";
+import sendMail from "../utils/sendMail.js";
+import sendToken from "../utils/jwtToken.js";
+
+// zod schemas for validation
+const userCredentialsSchema = z.object({
+  name: z.string().trim().min(1, "Name is required"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  password: z.string().min(4, "Password must be at least 4 characters"),
+});
+
+const activationRequestSchema = z.object({
+  activation_token: z.string().min(1, "Activation token is required"),
+});
+
+const activationPayloadSchema = userCredentialsSchema.extend({
+  avatar: z.string().optional(),
+});
+
+type UserPayload = z.infer<typeof activationPayloadSchema>;
+
+//create activation token
+const createActivationToken = (user: UserPayload) => {
+  const activationSecret = process.env.ACTIVATION_SECRET;
+  if (!activationSecret) {
+    throw new Error(
+      "ACTIVATION_SECRET is not defined in environment variables",
+    );
+  }
+  return jwt.sign(user, activationSecret, {
+    expiresIn: "5m",
+  });
+};
 
 const router = Router();
 
+// create user
 router.post(
   "/create-user",
-  upload.single("file"),
+  upload.none(),
+  // upload.single("file"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      // name, email, and password are any typed
-      const { name, email, password } = req.body;
+      const parsedBody = userCredentialsSchema.safeParse(req.body);
+      if (!parsedBody.success) {
+        const message = parsedBody.error.issues
+          .map((issue) => issue.message)
+          .join(", ");
+        return next(new ErrorHandler(message, 400));
+      }
+
+      const { name, email, password } = parsedBody.data;
       const userEmail = await User.findOne({ email });
 
       if (userEmail) {
         // if the user already exists, delete the uploaded avatar file
-        if (req.file) {
-          unlink(req.file.path).catch((err) => {
-            console.error("Error deleting file:", err);
-          });
-        }
+        // if (req.file) {
+        //   unlink(req.file.path).catch((err) => {
+        //     console.error("Error deleting file:", err);
+        //   });
+        // }
         return next(new ErrorHandler("User already exists", 400));
       }
 
-      if (!req.file) {
-        return next(new ErrorHandler("Please upload an avatar", 400));
-      }
+      // if (!req.file) {
+      //   return next(new ErrorHandler("Please upload an avatar", 400));
+      // }
 
       const user = {
         name: name,
         email: email,
         password: password,
-        avatar: req.file.filename,
+        // avatar: req.file.filename,
       };
 
-      const newUser = await User.create(user);
-      res.status(201).json({
-        success: true,
-        user: newUser,
-      });
+      const activationToken = createActivationToken(user);
+      const activationUrl = `http://localhost:5173/activation/${activationToken}`;
+
+      try {
+        await sendMail({
+          mail: user.email,
+          subject: "Activate your account",
+          message: `Hello ${user.name}, please click on the link to activate your account: ${activationUrl}`,
+        });
+
+        res.status(201).json({
+          success: true,
+          message: `Please check your email:- ${user.email} to confirm your account`,
+        });
+      } catch (e) {
+        const message = e instanceof Error ? e.message : String(e);
+        return next(new ErrorHandler(message, 500));
+      }
     } catch (e) {
       // let error middleware handle the error without exposing details
       return next(e);
+    }
+  },
+);
+
+// activate user
+router.post(
+  "/activation",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsedRequest = activationRequestSchema.safeParse(req.body);
+      if (!parsedRequest.success) {
+        const message = parsedRequest.error.issues
+          .map((issue) => issue.message)
+          .join(", ");
+        return next(new ErrorHandler(message, 400));
+      }
+
+      const { activation_token } = parsedRequest.data;
+
+      if (!process.env.ACTIVATION_SECRET) {
+        return next(
+          new ErrorHandler(
+            "ACTIVATION_SECRET is not defined in environment variables",
+            500,
+          ),
+        );
+      }
+
+      const newUser = jwt.verify(
+        activation_token,
+        process.env.ACTIVATION_SECRET,
+      );
+
+      const parsedPayload = activationPayloadSchema.safeParse(newUser);
+      if (!parsedPayload.success) {
+        return next(new ErrorHandler("Invalid activation token", 400));
+      }
+
+      const {
+        name,
+        email,
+        password,
+        // avatar
+      } = parsedPayload.data;
+      const userEmail = await User.findOne({ email });
+
+      if (userEmail) {
+        console.log("account already created");
+        return next(new ErrorHandler("User Already Exists", 400));
+      }
+
+      let createdUser = await User.create({
+        name,
+        email,
+        password,
+        // avatar,
+      });
+
+      sendToken(createdUser, 201, res);
+    } catch (e) {
+      if (e instanceof jwt.JsonWebTokenError) {
+        return next(e);
+      }
+      return next(new ErrorHandler("Unable to activate account", 500));
     }
   },
 );

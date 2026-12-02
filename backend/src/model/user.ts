@@ -17,7 +17,7 @@ interface IUser {
     addressType?: string;
   }[];
   role: string;
-  avatar: string;
+  avatar?: string;
   createdAt: Date;
   resetPasswordToken?: string;
   resetPasswordTime?: Date;
@@ -28,11 +28,9 @@ interface IUserMethods {
   comparePassword(enteredPassword: string): Promise<boolean>;
 }
 
-const userSchema = new mongoose.Schema<
-  IUser,
-  mongoose.Model<IUser>,
-  IUserMethods
->({
+type UserModel = mongoose.Model<IUser, {}, IUserMethods>;
+
+const userSchema = new mongoose.Schema<IUser, UserModel, IUserMethods>({
   name: {
     type: String,
     required: [true, "Please enter your name!"],
@@ -79,7 +77,6 @@ const userSchema = new mongoose.Schema<
   },
   avatar: {
     type: String,
-    required: true,
   },
   createdAt: {
     type: Date,
@@ -114,4 +111,4 @@ userSchema.methods.comparePassword = async function (enteredPassword) {
   return bcrypt.compare(enteredPassword, this.password);
 };
 
-export default mongoose.model<IUser>("User", userSchema);
+export default mongoose.model<IUser, UserModel>("User", userSchema);
