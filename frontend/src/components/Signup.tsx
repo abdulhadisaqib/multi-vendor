@@ -1,10 +1,11 @@
-import { useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { RxAvatar } from "react-icons/rx";
-import { useNavigate } from "react-router-dom";
-import styles from "../styles/styles";
+// import { toast } from "react-toastify";
 import axios from "axios";
+// import { RxAvatar } from "react-icons/rx";
+// import { useNavigate } from "react-router-dom";
+import styles from "../styles/styles";
 import { server } from "../server";
 
 const SignUp = () => {
@@ -12,15 +13,15 @@ const SignUp = () => {
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [name, setName] = useState("");
-  const [avatar, setAvatar] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+  // const [avatar, setAvatar] = useState<File | null>(null);
+  // const navigate = useNavigate();
 
-  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setAvatar(file);
-  };
+  // const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const file = e.target.files?.[0];
+  //   if (!file) return;
+  //   setAvatar(file);
+  // };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,15 +29,16 @@ const SignUp = () => {
     const config = {
       headers: { "Content-Type": "multipart/form-data" },
     };
-    if (avatar === null) {
-      console.error("Please select profile the image");
-      setLoading(false);
-      return;
-    }
+
+    // if (avatar === null) {
+    //   console.error("Please select profile the image");
+    //   setLoading(false);
+    //   return;
+    // }
 
     const newForm = new FormData();
 
-    newForm.append("file", avatar);
+    // newForm.append("file", avatar);
     newForm.append("name", name);
     newForm.append("email", email);
     newForm.append("password", password);
@@ -44,16 +46,22 @@ const SignUp = () => {
     axios
       .post(`${server}/user/create-user`, newForm, config)
       .then((res) => {
-        console.log(res.data);
-        if (res.data.success) {
-          navigate("/");
-        }
+        // toast.success(res.data.message);
+        setEmail("");
+        setName("");
+        setPassword("");
+        // setAvatar(null);
+        // if (res.data.success) {
+        //   navigate("/");
+        // }
       })
       .catch((error) => {
         console.error(error);
+        // toast.error(error.response?.data?.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
-
-    setLoading(false);
   };
 
   return (
@@ -142,6 +150,7 @@ const SignUp = () => {
               </div>
             </div>
 
+            {/*
             <label className="block text-sm font-medium text-gray-700"></label>
             <div className="mt-2 flex items-center">
               <span className="inline-block h-8 w-8 rounded-full overflow-visible">
@@ -172,6 +181,7 @@ const SignUp = () => {
                 />
               </label>
             </div>
+            */}
 
             <div>
               <button

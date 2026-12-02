@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
-import { LoginPage, SignupPage } from "./Routes.ts";
+import { LoginPage, SignupPage, ActivationPage } from "./routes.ts";
+// import { Slide, ToastContainer } from "react-toastify";
 
 const App = () => {
   return (
@@ -9,8 +10,13 @@ const App = () => {
           <Route path="/" element={<div>Home</div>} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/sign-up" element={<SignupPage />} />
+          <Route
+            path="/activation/:activation_token"
+            element={<ActivationPage />}
+          />
         </Routes>
       </BrowserRouter>
+      {/* <ToastContainer position="top-center" transition={Slide} /> */}
     </div>
   );
 };
