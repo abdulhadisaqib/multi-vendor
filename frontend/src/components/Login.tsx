@@ -2,16 +2,36 @@ import { useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import styles from "../styles/styles";
+import { toast } from "react-toastify";
+import axios from "axios";
+import { server } from "../server";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission logic here
+    setLoading(true);
+    axios
+      .post(`${server}/user/login-user`, {
+        email,
+        password,
+      })
+      .then(() => {
+        toast.success("Login Success!");
+        navigate("/");
+      })
+      .catch((error) => {
+        toast.error(error.response.data.message);
+      })
+      .then(() => {
+        setLoading(false);
+      });
   };
 
   return (
