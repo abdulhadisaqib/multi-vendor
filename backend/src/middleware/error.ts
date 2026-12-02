@@ -32,6 +32,7 @@ export default (
     err = new ErrorHandler(message, 400); //JWT errors use 400 to match the tutorial, not 401
   }
 
+  console.error(err);
   if (err instanceof ErrorHandler) {
     res.status(err.statusCode).json({
       success: false,
@@ -40,6 +41,5 @@ export default (
     return;
   }
 
-  console.error(err);
   res.status(500).json({ success: false, message: "Internal Server Error" });
 };
