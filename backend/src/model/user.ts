@@ -29,6 +29,7 @@ interface IUserMethods {
 }
 
 type UserModel = mongoose.Model<IUser, {}, IUserMethods>;
+export type UserDocument = mongoose.HydratedDocument<IUser, IUserMethods>;
 
 const userSchema = new mongoose.Schema<IUser, UserModel, IUserMethods>({
   name: {

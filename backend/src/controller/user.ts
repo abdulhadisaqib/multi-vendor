@@ -4,7 +4,7 @@ import { Router } from "express";
 // import jwt from "jsonwebtoken";
 // import { unlink } from "node:fs/promises";
 import jwt from "jsonwebtoken";
-import { z } from "zod";
+import type { ZodError } from "zod";
 
 // file imports
 import User from "../model/user.js";
@@ -12,30 +12,17 @@ import upload from "../multer.js";
 import ErrorHandler from "../utils/errorHandler.js";
 import sendMail from "../utils/sendMail.js";
 import sendToken from "../utils/jwtToken.js";
+import { isAuthenticated } from "../middleware/auth.js";
+import {
+  activationPayloadSchema,
+  activationRequestSchema,
+  loginSchema,
+  userCredentialsSchema,
+  type UserPayload,
+} from "../schemas/user.schema.js";
 
-// zod schemas for validation
-const userCredentialsSchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
-  email: z.string().trim().email("Please enter a valid email address"),
-  password: z.string().min(4, "Password must be at least 4 characters"),
-});
-
-const loginSchema = userCredentialsSchema.pick({
-  email: true,
-  password: true,
-});
-
-const activationRequestSchema = z.object({
-  activation_token: z.string().min(1, "Activation token is required"),
-});
-
-const activationPayloadSchema = userCredentialsSchema.extend({
-  avatar: z.string().optional(),
-});
-
-type UserPayload = z.infer<typeof activationPayloadSchema>;
-
-const forwardValidationError = (error: z.ZodError, next: NextFunction) => {
+// function for forwarding validation errors
+const forwardValidationError = (error: ZodError, next: NextFunction) => {
   const message = error.issues.map((issue) => issue.message).join(", ");
   return next(new ErrorHandler(message, 400));
 };
@@ -174,30 +161,52 @@ router.post(
   },
 );
 
-//login
-router.post("/login-user", async (req, res, next) => {
-  try {
-    const parsedRequest = loginSchema.safeParse(req.body);
-    if (!parsedRequest.success) {
-      return forwardValidationError(parsedRequest.error, next);
-    }
-    const { email, password } = parsedRequest.data;
+// login
+router.post(
+  "/login-user",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsedRequest = loginSchema.safeParse(req.body);
+      if (!parsedRequest.success) {
+        return forwardValidationError(parsedRequest.error, next);
+      }
+      const { email, password } = parsedRequest.data;
 
-    const user = await User.findOne({ email }).select("+password");
-    if (!user) {
-      return next(new ErrorHandler("User does not exists", 400));
-    }
+      const user = await User.findOne({ email }).select("+password");
+      if (!user) {
+        return next(new ErrorHandler("User does not exists", 400));
+      }
 
-    const isPasswordValid = await user.comparePassword(password);
-    if (!isPasswordValid) {
-      return next(new ErrorHandler("Invalid Credentials!", 400));
-    }
+      const isPasswordValid = await user.comparePassword(password);
+      if (!isPasswordValid) {
+        return next(new ErrorHandler("Invalid Credentials!", 400));
+      }
 
-    // user.password = undefined;
-    sendToken(user, 200, res);
-  } catch (e) {
-    return next(e);
-  }
-});
+      sendToken(user, 200, res);
+    } catch (e) {
+      return next(e);
+    }
+  },
+);
+
+// loadUser
+router.get(
+  "/getuser",
+  isAuthenticated,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (!req.user) {
+        return next(new ErrorHandler("User doesn't exists", 400));
+      }
+
+      res.status(200).json({
+        success: true,
+        user: req.user,
+      });
+    } catch (e) {
+      return next(e);
+    }
+  },
+);
 
 export default router;
