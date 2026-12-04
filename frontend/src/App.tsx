@@ -1,8 +1,16 @@
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
-import { LoginPage, SignupPage, ActivationPage } from "./routes.ts";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Slide, ToastContainer } from "react-toastify";
 
+import { LoginPage, SignupPage, ActivationPage } from "./routes.ts";
+import { loadUser } from "./redux/actions/user.ts";
+import Store from "./redux/store.ts";
+
 const App = () => {
+  useEffect(() => {
+    Store.dispatch(loadUser());
+  }, []);
+
   return (
     <div>
       <BrowserRouter>
