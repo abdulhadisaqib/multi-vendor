@@ -18,10 +18,14 @@ const Login = () => {
     e.preventDefault();
     setLoading(true);
     axios
-      .post(`${server}/user/login-user`, {
-        email,
-        password,
-      })
+      .post(
+        `${server}/user/login-user`,
+        {
+          email,
+          password,
+        },
+        { withCredentials: true },
+      )
       .then(() => {
         toast.success("Login Success!");
         navigate("/");
