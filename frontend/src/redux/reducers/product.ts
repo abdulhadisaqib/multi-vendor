@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 export type ProductListItem = {
   _id: string;
   sold_out: number;
+  category: string;
   name: string;
   images: { url: string }[];
   shop: { _id: string; shopName: string };
