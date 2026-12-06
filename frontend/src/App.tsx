@@ -1,21 +1,24 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Slide, ToastContainer } from "react-toastify";
+import { useDispatch } from "react-redux";
 
-import { LoginPage, SignupPage, ActivationPage } from "./routes.ts";
+import { LoginPage, SignupPage, ActivationPage, HomePage } from "./routes.ts";
 import { loadUser } from "./redux/actions/user.ts";
-import Store from "./redux/store.ts";
+import type { AppDispatch } from "./redux/store.ts";
 
 const App = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
   useEffect(() => {
-    Store.dispatch(loadUser());
+    dispatch(loadUser());
   }, []);
 
   return (
     <div>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<div>Home</div>} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/sign-up" element={<SignupPage />} />
           <Route
