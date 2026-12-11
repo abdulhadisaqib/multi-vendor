@@ -9,8 +9,6 @@ import {
   AiOutlineShoppingCart,
 } from "react-icons/ai";
 
-import type { ProductListItem } from "../../../redux/reducers/product";
-import type { RootState } from "../../../redux/store";
 import ProductDetailsCard from "../ProductDetailsCard/ProductDetailsCard";
 // import {
 //   addToWishlistFun,
@@ -19,18 +17,13 @@ import ProductDetailsCard from "../ProductDetailsCard/ProductDetailsCard";
 // import { addToCartFun } from "../../../redux/actions/cart.js";
 // import Ratings from "../../products/Ratings";
 
-type ProductCardProps = {
-  data: ProductListItem;
-  isEvent?: boolean;
-};
-
-const ProductCard = ({ data, isEvent = false }: ProductCardProps) => {
+const ProductCard = ({ data, isEvent = false }) => {
   const [click, setClick] = useState(false);
   const [open, setOpen] = useState(false);
 
   const dispatch = useDispatch();
-  const { wishlist } = useSelector((state: RootState) => state.wishlist);
-  const { cart } = useSelector((state: RootState) => state.cart);
+  const { wishlist } = useSelector((state) => state.wishlist);
+  const { cart } = useSelector((state) => state.cart);
 
   useEffect(() => {
     if (wishlist && wishlist.find((item) => item._id === data._id)) {

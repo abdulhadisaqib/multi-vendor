@@ -1,6 +1,6 @@
 import axios from "axios";
 import { server } from "../../server";
-import type { AppDispatch } from "../store";
+                                            
 import {
   productCreateRequest,
   productCreateSuccess,
@@ -19,7 +19,7 @@ import { getErrorMessage } from "./errorMessage.js";
 
 //create product
 export const createProduct =
-  (newForm: FormData) => async (dispatch: AppDispatch) => {
+  (newForm          ) => async (dispatch             ) => {
     try {
       dispatch(productCreateRequest());
 
@@ -43,7 +43,7 @@ export const createProduct =
 
 //get all products of a shop
 export const getAllProductsShop =
-  (id: string) => async (dispatch: AppDispatch) => {
+  (id        ) => async (dispatch             ) => {
     try {
       dispatch(getAllProductsShopRequest());
 
@@ -59,7 +59,7 @@ export const getAllProductsShop =
   };
 
 //delete product of a shop
-export const deleteProduct = (id: string) => async (dispatch: AppDispatch) => {
+export const deleteProduct = (id        ) => async (dispatch             ) => {
   try {
     console.log("entered in try");
     dispatch(deleteProductRequest());
@@ -79,7 +79,7 @@ export const deleteProduct = (id: string) => async (dispatch: AppDispatch) => {
 };
 
 // get all products
-export const getAllProducts = () => async (dispatch: AppDispatch) => {
+export const getAllProducts = () => async (dispatch             ) => {
   try {
     dispatch(getAllProductsRequest());
 

@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
 
-const timeUnits = ["days", "hours", "minutes", "seconds"] as const;
-type TimeUnit = (typeof timeUnits)[number];
-type TimeLeft = Partial<Record<TimeUnit, number>>;
-type CountDownProps = {
-  data: { finish_date?: string } | null;
-};
+const timeUnits = ["days", "hours", "minutes", "seconds"];
 
-const CountDown = ({ data }: CountDownProps) => {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
+const CountDown = ({ data }) => {
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -18,12 +13,12 @@ const CountDown = ({ data }: CountDownProps) => {
     return () => clearTimeout(timer);
   }, [timeLeft]);
 
-  function calculateTimeLeft(): TimeLeft {
+  function calculateTimeLeft() {
     const finishDate = data?.finish_date;
     const difference = finishDate
       ? new Date(finishDate).getTime() - Date.now()
       : 0;
-    let timeLeft: TimeLeft = {};
+    let timeLeft = {};
 
     if (difference > 0) {
       timeLeft = {

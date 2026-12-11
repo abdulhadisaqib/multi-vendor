@@ -5,37 +5,16 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 // import { addToCartFun } from "../../../redux/actions/cart.js";
 import { toast } from "react-toastify";
-import type { RootState } from "../../redux/store";
 
-type EventCardData = {
-  _id: string;
-  images?: { url?: string }[];
-  name?: string;
-  description?: string;
-  originalPrice?: number;
-  discountPrice?: number;
-  stock?: number;
-  finish_date?: string;
-};
-
-type EventCardProps = {
-  active: boolean;
-  data: EventCardData | null;
-};
-
-type CartItemId = {
-  _id: string;
-};
-
-const EventCard = ({ active, data }: EventCardProps) => {
+const EventCard = ({ active, data }) => {
   const dispatch = useDispatch();
-  const { cart } = useSelector((state: RootState) => state.cart);
+  const { cart } = useSelector((state) => state.cart);
 
-  const addToCartHandler = (data: EventCardData | null) => {
+  const addToCartHandler = (data) => {
     if (!data) return;
 
     const isItemExist =
-      cart && cart.find((item: CartItemId) => item._id === data._id);
+      cart && cart.find((item) => item._id === data._id);
     if (isItemExist) {
       toast.error("Item already in cart!");
     } else {

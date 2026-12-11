@@ -1,25 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export type ProductListItem = {
-  _id: string;
-  sold_out: number;
-  category: string;
-  name: string;
-  images: { url: string }[];
-  shop: { _id: string; shopName: string };
-  ratings?: number;
-  discountPrice: number;
-  totalPrice: number;
-  originalPrice?: number;
-  stock: number;
-};
-
 const initialState = {
   isLoading: true,
   product: null,
-  products: null as ProductListItem[] | null,
-  allProducts: null as ProductListItem[] | null,
-  success: null as boolean | null,
+  products: null,
+  allProducts: null,
+  success: null,
   message: null,
   error: null,
 };

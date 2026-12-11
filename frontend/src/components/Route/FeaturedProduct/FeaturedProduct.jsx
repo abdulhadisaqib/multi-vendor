@@ -1,10 +1,9 @@
 import styles from "../../../styles/styles";
 import ProductCard from "../ProductCard/ProductCard";
 import { useSelector } from "react-redux";
-import type { RootState } from "../../../redux/store";
 
 const FeaturedProduct = () => {
-  const { allProducts } = useSelector((state: RootState) => state.product);
+  const { allProducts } = useSelector((state) => state.product);
 
   return (
     <div>
