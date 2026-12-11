@@ -6,18 +6,13 @@ import Header from "../../Layout/Header";
 import Footer from "../../Layout/Footer";
 // import ProductDetails from "../components/products/ProductDetails";
 // import SuggestedProduct from "../components/products/SuggestedProduct";
-import type { RootState } from "../../../redux/store";
-import type { EventListItem } from "../../../redux/reducers/event";
-import type { ProductListItem } from "../../../redux/reducers/product";
 
 const ProductDetailsPage = () => {
-  const { allProducts } = useSelector((state: RootState) => state.product);
-  const { allEvents } = useSelector((state: RootState) => state.event);
+  const { allProducts } = useSelector((state) => state.product);
+  const { allEvents } = useSelector((state) => state.event);
 
   const { id } = useParams();
-  const [data, setData] = useState<ProductListItem | EventListItem | null>(
-    null,
-  );
+  const [data, setData] = useState(null);
   const [searchParams] = useSearchParams();
   const isEvent = searchParams.get("isEvent");
 

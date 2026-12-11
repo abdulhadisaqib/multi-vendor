@@ -4,14 +4,12 @@ import { useSelector } from "react-redux";
 import Header from "../components/Layout/Header";
 import styles from "../styles/styles";
 import ProductCard from "../components/Route/ProductCard/ProductCard";
-import type { RootState } from "../redux/store";
-import type { ProductListItem } from "../redux/reducers/product";
 
 const ProductsPage = () => {
   const [searchParams] = useSearchParams();
-  const { allProducts } = useSelector((state: RootState) => state.product);
+  const { allProducts } = useSelector((state) => state.product);
   const categoryData = searchParams.get("category");
-  const [data, setData] = useState<ProductListItem[]>([]);
+  const [data, setData] = useState([]);
 
   useEffect(() => {
     if (categoryData == null) {

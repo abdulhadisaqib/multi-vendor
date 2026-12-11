@@ -1,6 +1,6 @@
 import axios from "axios";
 import { server } from "../../server";
-import type { AppDispatch } from "../store";
+                                            
 import {
   LoadUserRequest,
   LoadUserSuccess,
@@ -8,7 +8,7 @@ import {
 } from "../reducers/user";
 
 //loaduser
-export const loadUser = () => async (dispatch: AppDispatch) => {
+export const loadUser = () => async (dispatch             ) => {
   try {
     dispatch(LoadUserRequest());
     const { data } = await axios.get(`${server}/user/getuser`, {

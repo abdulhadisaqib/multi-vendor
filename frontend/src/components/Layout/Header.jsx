@@ -4,7 +4,6 @@ import { CgProfile } from "react-icons/cg";
 import { useSelector } from "react-redux";
 import { BiMenuAltLeft } from "react-icons/bi";
 import { RxCross1 } from "react-icons/rx";
-import type { RootState } from "../../redux/store";
 import { IoIosArrowDown, IoIosArrowForward } from "react-icons/io";
 import { categoriesData } from "../../static/data";
 import {
@@ -19,9 +18,9 @@ import Navbar from "./Navbar";
 // import WishList from "../wishList/WishList";
 import { productData } from "../../static/data";
 
-const Header = ({ activeHeading }: { activeHeading: number }) => {
+const Header = ({ activeHeading }) => {
   const { isAuthenticated, user } = useSelector(
-    (state: RootState) => state.user,
+    (state) => state.user,
   );
   // const { isSeller } = useSelector((state) => state.seller);
   // const { cart } = useSelector((state) => state.cart);
@@ -29,14 +28,14 @@ const Header = ({ activeHeading }: { activeHeading: number }) => {
   // const { allProducts } = useSelector((state) => state.product);
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [searchData, setSearchData] = useState<typeof productData>([]);
+  const [searchData, setSearchData] = useState([]);
   const [dropDown, setDropDown] = useState(false);
   // const [openCart, setOpenCart] = useState(false);
   // const [openWishList, setOpenWishList] = useState(false);
   const [open, setOpen] = useState(false);
 
   // search filter
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearchChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
     // const filteredProducts =

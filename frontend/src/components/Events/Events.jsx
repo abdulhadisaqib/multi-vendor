@@ -1,11 +1,10 @@
 import EventCard from "./EventCard";
 import styles from "../../styles/styles";
 import { useSelector } from "react-redux";
-import type { RootState } from "../../redux/store";
 
 const Events = () => {
   const { allEvents, isLoading } = useSelector(
-    (state: RootState) => state.event,
+    (state) => state.event,
   );
 
   return (

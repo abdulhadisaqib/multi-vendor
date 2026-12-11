@@ -1,6 +1,6 @@
 import axios from "axios";
 import { server } from "../../server";
-import type { AppDispatch } from "../store";
+                                            
 import {
   eventCreateRequest,
   eventCreateSuccess,
@@ -19,7 +19,7 @@ import { getErrorMessage } from "./errorMessage.js";
 
 //create event
 export const createEvent =
-  (newForm: FormData) => async (dispatch: AppDispatch) => {
+  (newForm          ) => async (dispatch             ) => {
     try {
       dispatch(eventCreateRequest());
 
@@ -43,7 +43,7 @@ export const createEvent =
 
 //get all events of a shop
 export const getAllEventsShop =
-  (id: string) => async (dispatch: AppDispatch) => {
+  (id        ) => async (dispatch             ) => {
     try {
       dispatch(getAllEventsShopRequest());
 
@@ -58,7 +58,7 @@ export const getAllEventsShop =
   };
 
 //delete event
-export const deleteEvent = (id: string) => async (dispatch: AppDispatch) => {
+export const deleteEvent = (id        ) => async (dispatch             ) => {
   try {
     dispatch(deleteEventRequest());
 
@@ -75,7 +75,7 @@ export const deleteEvent = (id: string) => async (dispatch: AppDispatch) => {
 };
 
 //get all events
-export const getAllEvents = () => async (dispatch: AppDispatch) => {
+export const getAllEvents = () => async (dispatch             ) => {
   try {
     dispatch(getAlleventsRequest());
 

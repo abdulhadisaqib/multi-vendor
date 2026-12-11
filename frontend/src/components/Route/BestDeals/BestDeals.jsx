@@ -3,13 +3,11 @@ import styles from "../../../styles/styles";
 import ProductCard from "../ProductCard/ProductCard";
 import { useDispatch, useSelector } from "react-redux";
 // import { getAllProductsShop } from "../../../redux/actions/product.js";
-import type { RootState } from "../../../redux/store";
-import type { ProductListItem } from "../../../redux/reducers/product";
 
 const BestDeals = () => {
-  const [data, setData] = useState<ProductListItem[]>([]);
+  const [data, setData] = useState([]);
   //   const dispatch = useDispatch();
-  const { allProducts } = useSelector((state: RootState) => state.product);
+  const { allProducts } = useSelector((state) => state.product);
 
   useEffect(() => {
     const allProductsData = allProducts ? [...allProducts] : [];

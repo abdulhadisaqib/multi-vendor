@@ -1,10 +1,10 @@
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
-import { server } from "../server.ts";
+import { server } from "../server.js";
 
 const ActivationPage = () => {
-  const { activation_token } = useParams<{ activation_token: string }>();
+  const { activation_token } = useParams();
   const activated = useRef(false);
   const [error, setError] = useState(false);
 

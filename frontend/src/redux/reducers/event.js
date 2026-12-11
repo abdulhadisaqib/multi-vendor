@@ -1,17 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export type EventListItem = {
-  _id: string;
-};
+                             
+              
+  
 
 const initialState = {
   isLoading: true,
   event: null,
-  events: null as EventListItem[] | null,
-  success: null as boolean | null,
+  events: null                          ,
+  success: null                  ,
   message: null,
   error: null,
-  allEvents: null as EventListItem[] | null,
+  allEvents: null                          ,
 };
 
 const eventSlice = createSlice({

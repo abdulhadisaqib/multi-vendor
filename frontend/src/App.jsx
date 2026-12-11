@@ -12,12 +12,11 @@ import {
   ProductsPage,
   EventsPage,
   FAQPage,
-} from "./routes.ts";
-import { loadUser } from "./redux/actions/user.ts";
-import type { AppDispatch } from "./redux/store.ts";
+} from "./routes.js";
+import { loadUser } from "./redux/actions/user.js";
 
 const App = () => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(loadUser());
