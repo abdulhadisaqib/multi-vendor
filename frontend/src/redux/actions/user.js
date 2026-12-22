@@ -1,6 +1,6 @@
 import axios from "axios";
 import { server } from "../../server";
-                                            
+
 import {
   LoadUserRequest,
   LoadUserSuccess,
@@ -13,8 +13,8 @@ import {
   LoadSellerFail,
 } from "../reducers/seller";
 
-//loaduser
-export const loadUser = () => async (dispatch             ) => {
+// load user
+export const loadUser = () => async (dispatch) => {
   try {
     dispatch(LoadUserRequest());
     const { data } = await axios.get(`${server}/user/getuser`, {
@@ -22,7 +22,7 @@ export const loadUser = () => async (dispatch             ) => {
     });
     dispatch(LoadUserSuccess(data.user));
   } catch (e) {
-    if (e instanceof Error) dispatch(LoadUserFail(e.message));
+    dispatch(LoadUserFail(String(e?.message ?? e)));
   }
 };
 
