@@ -1,8 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
 import { Router } from "express";
-// import path from "path";
-// import jwt from "jsonwebtoken";
-// import { unlink } from "node:fs/promises";
 import jwt from "jsonwebtoken";
 import type { ZodError } from "zod";
 
@@ -58,24 +55,13 @@ router.post(
       const userEmail = await User.findOne({ email });
 
       if (userEmail) {
-        // if the user already exists, delete the uploaded avatar file
-        // if (req.file) {
-        //   unlink(req.file.path).catch((err) => {
-        //     console.error("Error deleting file:", err);
-        //   });
-        // }
         return next(new ErrorHandler("User already exists", 400));
       }
-
-      // if (!req.file) {
-      //   return next(new ErrorHandler("Please upload an avatar", 400));
-      // }
 
       const user = {
         name: name,
         email: email,
         password: password,
-        // avatar: req.file.filename,
       };
 
       const activationToken = createActivationToken(user);
@@ -208,5 +194,24 @@ router.get(
     }
   },
 );
+
+// logout
+router.get("/logout", isAuthenticated, async (_req, res, next) => {
+  try {
+    res.clearCookie("token", {
+      httpOnly: true,
+      // sameSite: "None",
+      // secure: true,
+      path: "/",
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Log out successful!",
+    });
+  } catch (e) {
+    return next(e);
+  }
+});
 
 export default router;

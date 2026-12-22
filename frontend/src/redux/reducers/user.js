@@ -26,6 +26,10 @@ const userSlice = createSlice({
       state.error = action.payload;
       state.isAuthenticated = false;
     },
+    logOutUser: (state) => {
+      state.isAuthenticated = false;
+      state.user = null;
+    },
     clearErrors: (state) => {
       state.error = null;
     },
@@ -33,5 +37,10 @@ const userSlice = createSlice({
 });
 
 export const userReducer = userSlice.reducer;
-export const { LoadUserRequest, LoadUserSuccess, LoadUserFail, clearErrors } =
-  userSlice.actions;
+export const {
+  LoadUserRequest,
+  LoadUserSuccess,
+  LoadUserFail,
+  logOutUser,
+  clearErrors,
+} = userSlice.actions;
