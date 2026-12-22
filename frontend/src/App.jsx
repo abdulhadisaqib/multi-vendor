@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux";
 
 import { loadSeller } from "./redux/actions/user.js";
 import SellerProtectedRoute from "./components/Route/ProtectedRoutes/SellerProtectedRoute";
+import ProtectedRoute from "./components/Route/ProtectedRoutes/ProtectedRoute";
 import {
   LoginPage,
   SignupPage,
@@ -14,6 +15,7 @@ import {
   ProductsPage,
   EventsPage,
   FAQPage,
+  ProfilePage,
   ShopCreatePage,
   SellerActivationPage,
   ShopLoginPage,
@@ -48,6 +50,14 @@ const App = () => {
           <Route path="/best-selling" element={<BestSellingPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/faq" element={<FAQPage />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/shop-create" element={<ShopCreatePage />} />
           <Route path="/shop-login" element={<ShopLoginPage />} />
           <Route
