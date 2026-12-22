@@ -19,9 +19,7 @@ import WishList from "../WishList/WishList";
 import { productData } from "../../static/data";
 
 const Header = ({ activeHeading }) => {
-  const { isAuthenticated, user } = useSelector(
-    (state) => state.user,
-  );
+  const { isAuthenticated, user } = useSelector((state) => state.user);
   const { isSeller } = useSelector((state) => state.seller);
   // const { cart } = useSelector((state) => state.cart);
   // const { wishlist } = useSelector((state) => state.wishlist);
@@ -38,11 +36,9 @@ const Header = ({ activeHeading }) => {
   const handleSearchChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
-    // const filteredProducts =
-    //   allProducts &&
-    //   allProducts.filter((product) =>
-    //     product.name.toLowerCase().includes(term.toLowerCase()),
-    //   );
+    if (term.length === 0) {
+      setSearchData([]);
+    }
     const filteredProducts = productData.filter((product) =>
       product.name.toLowerCase().includes(term.toLowerCase()),
     );
@@ -170,7 +166,6 @@ const Header = ({ activeHeading }) => {
                 <Link to="/profile">
                   <img
                     src={user?.avatar?.url}
-                    alt="avatar"
                     className="w-[35px] h-[35px] rounded-full border-2 border-white"
                   />
                 </Link>
