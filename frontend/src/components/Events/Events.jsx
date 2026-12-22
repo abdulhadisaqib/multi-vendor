@@ -3,9 +3,7 @@ import styles from "../../styles/styles";
 import { useSelector } from "react-redux";
 
 const Events = () => {
-  const { allEvents, isLoading } = useSelector(
-    (state) => state.event,
-  );
+  const { allEvents, isLoading } = useSelector((state) => state.event);
 
   return (
     <div>
@@ -16,10 +14,10 @@ const Events = () => {
           </div>
 
           <div className="w-full grid">
-            {allEvents?.length !== 0 ? (
-              <EventCard active={false} data={allEvents && allEvents[0]} />
+            {allEvents?.length > 0 ? (
+              <EventCard active={false} data={allEvents[0]} />
             ) : (
-              <h4>No Events have!</h4>
+              <h4>No Events found!</h4>
             )}
           </div>
         </div>

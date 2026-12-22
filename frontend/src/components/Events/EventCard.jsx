@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 
 const EventCard = ({ active, data }) => {
   const dispatch = useDispatch();
-  const { cart } = useSelector((state) => state.cart);
+  const cart = useSelector((state) => state.cart?.cart ?? []);
 
   const addToCartHandler = (data) => {
     if (!data) return;
