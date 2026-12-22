@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Slide, ToastContainer } from "react-toastify";
 import { useDispatch } from "react-redux";
 
+import { loadSeller } from "./redux/actions/user.js";
+import SellerProtectedRoute from "./components/Route/ProtectedRoutes/SellerProtectedRoute";
 import {
   LoginPage,
   SignupPage,
@@ -12,15 +14,20 @@ import {
   ProductsPage,
   EventsPage,
   FAQPage,
+  ShopCreatePage,
+  SellerActivationPage,
+  ShopLoginPage,
 } from "./routes.js";
 import { loadUser } from "./redux/actions/user.js";
+import { ShopHomePage } from "./shopRoutes.js";
 
 const App = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(loadUser());
-  }, []);
+    dispatch(loadSeller());
+  }, [dispatch]);
 
   return (
     <div>
@@ -33,10 +40,24 @@ const App = () => {
             path="/activation/:activation_token"
             element={<ActivationPage />}
           />
+          <Route
+            path="/seller/activation/:activation_token"
+            element={<SellerActivationPage />}
+          />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/best-selling" element={<BestSellingPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/faq" element={<FAQPage />} />
+          <Route path="/shop-create" element={<ShopCreatePage />} />
+          <Route path="/shop-login" element={<ShopLoginPage />} />
+          <Route
+            path="/shop/:id"
+            element={
+              <SellerProtectedRoute>
+                <ShopHomePage />
+              </SellerProtectedRoute>
+            }
+          />
         </Routes>
       </BrowserRouter>
       <ToastContainer position="top-center" transition={Slide} />

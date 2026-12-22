@@ -6,6 +6,9 @@ import ProductsPage from "./pages/ProductsPage";
 import BestSellingPage from "./pages/BestSellingPage";
 import EventsPage from "./pages/EventsPage";
 import FAQPage from "./pages/FAQPage";
+import ShopCreatePage from "./pages/ShopCreatePage";
+import SellerActivationPage from "./pages/SellerActivationPage";
+import ShopLoginPage from "./pages/ShopLoginPage";
 
 export {
   LoginPage,
@@ -16,4 +19,7 @@ export {
   BestSellingPage,
   EventsPage,
   FAQPage,
+  ShopCreatePage,
+  SellerActivationPage,
+  ShopLoginPage,
 };

@@ -22,7 +22,7 @@ const Header = ({ activeHeading }) => {
   const { isAuthenticated, user } = useSelector(
     (state) => state.user,
   );
-  // const { isSeller } = useSelector((state) => state.seller);
+  const { isSeller } = useSelector((state) => state.seller);
   // const { cart } = useSelector((state) => state.cart);
   // const { wishlist } = useSelector((state) => state.wishlist);
   // const { allProducts } = useSelector((state) => state.product);
@@ -96,7 +96,6 @@ const Header = ({ activeHeading }) => {
           </div>
 
           {/* Seller button */}
-          {/*
           <Link
             to={`${isSeller ? "/dashboard" : "/shop-login"}`}
             className="ml-4"
@@ -106,7 +105,6 @@ const Header = ({ activeHeading }) => {
               <IoIosArrowForward className="ml-2" />
             </button>
           </Link>
-          */}
         </div>
       </div>
 
@@ -241,13 +239,11 @@ const Header = ({ activeHeading }) => {
 
             <Navbar active={activeHeading} />
 
-            {/*
             <Link to="/shop-login" className="block mt-6">
               <button className="w-full py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-medium">
                 {isSeller ? "Dashboard" : "Become Seller"}
               </button>
             </Link>
-            */}
 
             <div className="mt-8 flex justify-center">
               {isAuthenticated ? (
