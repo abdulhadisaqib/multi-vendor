@@ -14,8 +14,8 @@ import {
 import styles from "../../styles/styles";
 import DropDown from "./DropDown";
 import Navbar from "./Navbar";
-// import Cart from "../cart/Cart";
-// import WishList from "../wishList/WishList";
+import Cart from "../Cart/Cart";
+import WishList from "../WishList/WishList";
 import { productData } from "../../static/data";
 
 const Header = ({ activeHeading }) => {
@@ -30,8 +30,8 @@ const Header = ({ activeHeading }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchData, setSearchData] = useState([]);
   const [dropDown, setDropDown] = useState(false);
-  // const [openCart, setOpenCart] = useState(false);
-  // const [openWishList, setOpenWishList] = useState(false);
+  const [openCart, setOpenCart] = useState(false);
+  const [openWishList, setOpenWishList] = useState(false);
   const [open, setOpen] = useState(false);
 
   // search filter
@@ -142,31 +142,27 @@ const Header = ({ activeHeading }) => {
           <div className="flex items-center gap-6">
             {/* Wishlist */}
 
-            {/*
             <div
               className="relative cursor-pointer hover:scale-110 transition"
               onClick={() => setOpenWishList(true)}
             >
               <AiOutlineHeart size={28} className="text-white" />
               <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {wishlist?.length}
+                {/* {wishlist?.length} */}
               </span>
             </div>
-            */}
 
             {/* Cart */}
 
-            {/*
             <div
               className="relative cursor-pointer hover:scale-110 transition"
               onClick={() => setOpenCart(true)}
             >
               <AiOutlineShoppingCart size={28} className="text-white" />
               <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {cart?.length}
+                {/* {cart?.length} */}
               </span>
             </div>
-            */}
 
             {/* Profile */}
             <div className="cursor-pointer hover:scale-110 transition">
@@ -190,10 +186,8 @@ const Header = ({ activeHeading }) => {
 
       {/* Cart & Wishlist popups */}
 
-      {/*
       {openCart && <Cart setOpenCart={setOpenCart} />}
       {openWishList && <WishList setOpenWishList={setOpenWishList} />}
-      */}
 
       {/* Mobile header */}
       <div className="w-full h-[60px] fixed z-20 bg-white top-0 left-0 md:hidden flex items-center justify-between px-4 shadow">
@@ -211,17 +205,15 @@ const Header = ({ activeHeading }) => {
           />
         </Link>
 
-        {/*
         <div
           className="relative cursor-pointer"
           onClick={() => setOpenCart(true)}
         >
           <AiOutlineShoppingCart size={28} />
           <span className="absolute -top-1 -right-2 bg-green-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
-            {cart?.length}
+            {/* {cart?.length} */}
           </span>
         </div>
-        */}
       </div>
 
       {/* Mobile sidebar */}
