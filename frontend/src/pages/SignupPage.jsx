@@ -12,6 +12,7 @@ const SignupPage = () => {
       navigate("/");
     }
   }, [isAuthenticated, navigate]);
+
   return (
     <div>
       <Signup />
