@@ -3,9 +3,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Slide, ToastContainer } from "react-toastify";
 import { useDispatch } from "react-redux";
 
-import { loadSeller } from "./redux/actions/user.js";
-import SellerProtectedRoute from "./components/Route/ProtectedRoutes/SellerProtectedRoute";
+import { loadUser, loadSeller } from "./redux/actions/user.js";
 import ProtectedRoute from "./components/Route/ProtectedRoutes/ProtectedRoute";
+import SellerProtectedRoute from "./components/Route/ProtectedRoutes/SellerProtectedRoute";
 import {
   LoginPage,
   SignupPage,
@@ -21,7 +21,6 @@ import {
   SellerActivationPage,
   ShopLoginPage,
 } from "./routes.js";
-import { loadUser } from "./redux/actions/user.js";
 import { ShopHomePage } from "./shopRoutes.js";
 
 const App = () => {
@@ -34,6 +33,7 @@ const App = () => {
 
   return (
     <div>
+      {/* {isLoading ? null : ( */}
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -72,6 +72,7 @@ const App = () => {
           />
         </Routes>
       </BrowserRouter>
+      {/* )} */}
       <ToastContainer position="top-center" transition={Slide} />
     </div>
   );
